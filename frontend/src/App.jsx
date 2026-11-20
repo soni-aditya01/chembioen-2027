@@ -6,10 +6,10 @@ import {
   ABSTRACT_SUBMISSION_URL,
   CONTACT_PERSONS,
   DEADLINES,
+  FEES,
   HOMEPAGE_CAMPUS_SLIDES,
   INVITED_SPEAKERS,
   PREVIOUS_CONFERENCES,
-  PUBLICATIONS,
   REGISTRATION_URL,
   THEMES
 } from "./content.js";
@@ -420,6 +420,34 @@ function SubmissionRegistrationPage() {
             <Link className="registration-contact-link" to="/contact">Contact the organizing team <span aria-hidden="true">→</span></Link>
           </aside>
         </div>
+        <div className="container registration-fees">
+          <div className="registration-fees-heading">
+            <p className="eyebrow">Plan your participation</p>
+            <h2>Registration fee structure</h2>
+            <p>Fees listed in the CHEMBIOEN 2027 conference brochure.</p>
+          </div>
+          <div className="fee-table-wrap">
+            <table className="fee-table">
+              <caption>Registration fees by participant category</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Participant category</th>
+                  <th scope="col">Indian participants</th>
+                  <th scope="col">International participants</th>
+                </tr>
+              </thead>
+              <tbody>
+                {FEES.map(([category, domesticFee, internationalFee]) => (
+                  <tr key={category}>
+                    <th scope="row">{category}</th>
+                    <td>{domesticFee}</td>
+                    <td>{internationalFee}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
       </section>
     </main>
   );
@@ -496,41 +524,50 @@ function SubmissionCard() {
 function PublicationsPage() {
   return (
     <main className="content-page">
-      <PageIntro eyebrow="Research & proceedings" title="Publications">Publication information will be added when verified details are available.</PageIntro>
-      <section className="section"><div className="container publication-grid">
-        {PUBLICATIONS.map((publication) => (
-          <Link className="publication-card" key={publication.id} to={`/publications/${publication.id}`}>
-            <img src={publication.image} alt={publication.imageAlt} />
-            <div><span className="placeholder-badge">Placeholder</span><h2>{publication.title}</h2><p>{publication.description}</p><span className="inline-link">View publication details <span aria-hidden="true">→</span></span></div>
-          </Link>
-        ))}
-      </div></section>
-    </main>
-  );
-}
-
-function PublicationPage() {
-  const { publicationId } = useParams();
-  const publication = PUBLICATIONS.find((item) => item.id === publicationId);
-  if (!publication) return <NotFound />;
-
-  return (
-    <main className="content-page">
-      <PageIntro eyebrow="Publication details" title={publication.title}>{publication.description}</PageIntro>
-      <section className="section"><article className="container publication-detail">
-        <img src={publication.image} alt={publication.imageAlt} />
-        <div className="publication-detail-content">
-          <span className="placeholder-badge">Editable placeholder</span>
-          <h2>Publication information</h2>
-          <dl>
-            <div><dt>Abstract or description</dt><dd>{publication.abstract}</dd></div>
-            <div><dt>Authors</dt><dd>{publication.authors}</dd></div>
-            <div><dt>Publication year</dt><dd>{publication.year}</dd></div>
-            <div><dt>External publication link</dt><dd>{publication.externalUrl ? <a href={publication.externalUrl} target="_blank" rel="noopener noreferrer">Open publication ↗</a> : "[EXTERNAL LINK TO BE PROVIDED]"}</dd></div>
-          </dl>
-          <Link className="inline-link" to="/publications">← All publications</Link>
+      <PageIntro eyebrow="Research & proceedings" title="Publications">Explore selected publication partners from previous CHEMBIOEN conferences.</PageIntro>
+      <section className="section publication-archive-section">
+        <div className="container">
+          <p className="publication-policy-note"><strong>Selected abstracts may also be considered for publication in associated conference proceedings and/or special issues of relevant journals, subject to the respective publishers' and journals' scope, editorial policies, and standard peer-review processes.</strong></p>
+          <div className="section-heading publication-archive-heading">
+            <p className="eyebrow">Previous conferences</p>
+            <h2>Publication partners</h2>
+          </div>
+          <div className="publication-conference-list">
+            {PREVIOUS_CONFERENCES.filter(({ publicationPartners, publicationHighlights }) => publicationPartners?.length > 0 || publicationHighlights?.length > 0).map((conference) => (
+              <article className="publication-conference-card" key={conference.year}>
+                <div className="publication-conference-summary">
+                  <p className="eyebrow">CHEMBIOEN {conference.year}</p>
+                  <h3>{conference.publicationPartners?.length ? "Previous publication partners" : "Conference highlights"}</h3>
+                  <p>{conference.description}</p>
+                  <Link className="publication-conference-link" to={conference.archiveUrl}>More about CHEMBIOEN {conference.year}<span aria-hidden="true">→</span></Link>
+                </div>
+                <div className="publication-partner-grid">
+                  {conference.publicationPartners?.map((partner) => (
+                      <article className="publication-partner-card" key={partner.caption}>
+                        {partner.imageUrl && <img src={partner.imageUrl} alt={partner.imageAlt} />}
+                        <h4>{partner.caption}</h4>
+                        {partner.externalUrl && (
+                          <a href={partner.externalUrl} target="_blank" rel="noopener noreferrer">View publication <span aria-hidden="true">↗</span></a>
+                        )}
+                      </article>
+                    ))}
+                  {conference.publicationHighlights && (
+                    <article className="publication-partner-card publication-archive-note">
+                      <h4>CHEMBIOEN 2022 conference highlights</h4>
+                      <p>{conference.publicationNote}</p>
+                      <dl>
+                        {conference.publicationHighlights.map((item) => (
+                          <div key={item.label}><dt>{item.value}</dt><dd>{item.label}</dd></div>
+                        ))}
+                      </dl>
+                    </article>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
-      </article></section>
+      </section>
     </main>
   );
 }
@@ -554,9 +591,12 @@ function PreviousConferenceArchivePage() {
               <p className="eyebrow">Publication partners</p>
               <div>
                 {conference.publicationPartners.map((partner) => (
-                  <figure key={partner.imageUrl}>
-                    <img src={partner.imageUrl} alt={partner.imageAlt} />
-                    <figcaption>{partner.caption}</figcaption>
+                  <figure key={partner.caption}>
+                    {partner.imageUrl && <img src={partner.imageUrl} alt={partner.imageAlt} />}
+                    <figcaption>
+                      <span>{partner.caption}</span>
+                      {partner.externalUrl && <a href={partner.externalUrl} target="_blank" rel="noopener noreferrer">View publication ↗</a>}
+                    </figcaption>
                   </figure>
                 ))}
               </div>
@@ -589,8 +629,8 @@ function PreviousConferenceArchivePage() {
         <div className="container">
           <div className="section-heading">
             <p className="eyebrow">Conference library</p>
-            <h2>Brochures &amp; reports</h2>
-            <p>Find conference publications and records in one place.</p>
+            <h2>Conference resources</h2>
+            <p>Browse the available conference documents and records.</p>
           </div>
           <div className="conference-archive-resource-list">
             {conference.resources.map((resource) => (
@@ -679,7 +719,6 @@ function App() {
         <Route path="/abstract-submission-registration" element={<SubmissionRegistrationPage />} />
         <Route path="/announcements" element={<AnnouncementsPage />} />
         <Route path="/publications" element={<PublicationsPage />} />
-        <Route path="/publications/:publicationId" element={<PublicationPage />} />
         <Route path="/previous-conferences/:year" element={<PreviousConferenceArchivePage />} />
         <Route path="*" element={<NotFound />} />
       </Routes>

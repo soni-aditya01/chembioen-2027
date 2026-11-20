@@ -113,6 +113,10 @@ export const PREVIOUS_CONFERENCES = [
         imageUrl: "/previous-conferences/chembioen-2020-publication-partner.jpg",
         imageAlt: "Cover of the Journal of the Indian Chemical Society, a CHEMBIOEN 2020 publication partner.",
         caption: "Journal of the Indian Chemical Society"
+      },
+      {
+        caption: "Advances in Chemical, Bio and Environmental Engineering",
+        externalUrl: "https://link.springer.com/book/10.1007/978-3-030-96554-9"
       }
     ],
     highlights: [
@@ -150,11 +154,13 @@ export const PREVIOUS_CONFERENCES = [
   },
   {
     year: "2021",
-    description: "CHEMBIOEN 2021 drew in more than 350 research submissions, reflecting the growing interest in sustainable process engineering, bio-based technologies, and environmental solutions.",
-    highlight: "350+ abstracts received",
+    description: "CHEMBIOEN 2021 was held in hybrid mode on 20–22 August, bringing together researchers in person and online. More than 350 research papers were received from India and countries around the world.",
+    highlight: "350+ research papers received",
     archiveUrl: "/previous-conferences/2021",
     highlights: [
-      { value: "350+", label: "abstracts received" }
+      { value: "20–22 Aug", label: "2021 · hybrid conference" },
+      { value: "350+", label: "research papers received" },
+      { value: "4", label: "publication partners" }
     ],
     resources: [
       { title: "Conference brochure", fileName: "Brochure CHEMBIOEN-2021.pdf", format: "PDF", url: "/previous-conferences/chembioen-2021-brochure.pdf" },
@@ -173,8 +179,8 @@ export const PREVIOUS_CONFERENCES = [
       },
       {
         imageUrl: "/previous-conferences/chembioen-2021-event-07.jpg",
-        imageAlt: "Speakers and organizers present conference publications during a CHEMBIOEN 2021 session.",
-        caption: "Conference publications presented during a CHEMBIOEN 2021 session."
+        imageAlt: "CHEMBIOEN 2021 organizers and guests pose on stage holding conference publications.",
+        caption: "Organizers and guests pose with conference publications."
       }
     ],
     publicationPartners: [
@@ -186,20 +192,35 @@ export const PREVIOUS_CONFERENCES = [
       {
         imageUrl: "/previous-conferences/chembioen-2021-publication-partner-02.webp",
         imageAlt: "Cover of Nanotechnology for Environmental Engineering, a CHEMBIOEN 2021 publication partner.",
-        caption: "Nanotechnology for Environmental Engineering"
+        caption: "Nanotechnology for Environmental Engineering",
+        externalUrl: "https://link.springer.com/collections/adfafejjga"
       },
       {
         imageUrl: "/previous-conferences/chembioen-2021-publication-partner-03.jpg",
         imageAlt: "Cover of Environmental Technology & Innovation, a CHEMBIOEN 2021 publication partner.",
-        caption: "Environmental Technology & Innovation"
+        caption: "Environmental Technology & Innovation",
+        externalUrl: "https://www.sciencedirect.com/special-issue/10F3535J806"
+      },
+      {
+        imageUrl: "/previous-conferences/chembioen-2021-publication-partner-04.jpg",
+        imageAlt: "Cover of the Environmental Science and Engineering book series, a CHEMBIOEN 2021 publication partner.",
+        caption: "Environmental Science and Engineering (Springer book series)"
       }
     ]
   },
   {
     year: "2022",
-    description: "CHEMBIOEN 2022 brought together around 250 papers and 600 participants, creating an engaging forum for researchers, scholars, and practitioners.",
+    description: "Held in hybrid mode on 4–5 November 2022, CHEMBIOEN brought together around 250 papers and 600 participants for 16 sessions and five keynote lectures.",
     highlight: "250 papers • 600 participants",
     archiveUrl: "/previous-conferences/2022",
+    publicationNote: "The available conference report documents CHEMBIOEN 2022 but does not name a publication partner or provide a publisher link.",
+    publicationHighlights: [
+      { value: "4–5 Nov", label: "2022 · hybrid conference" },
+      { value: "~250", label: "research papers" },
+      { value: "600", label: "participants" },
+      { value: "16", label: "conference sessions" },
+      { value: "5", label: "keynote lectures" }
+    ],
     resources: [
       { title: "Conference brochure", fileName: "CHEMBIOEN-2022Brochure.pdf", format: "PDF", url: "/previous-conferences/chembioen-2022-brochure.pdf" },
       { title: "Conference report", fileName: "CHEMBIOEN 2022.docx", format: "DOCX", url: "/previous-conferences/chembioen-2022-report.docx" }
@@ -283,20 +304,6 @@ export const INVITED_SPEAKERS = [
     affiliation: "Chemical Engineering, Indian Institute of Technology Roorkee",
     topic: "Environmental engineering",
     initials: "VS"
-  }
-];
-
-export const PUBLICATIONS = [
-  {
-    id: "publication-1",
-    title: "Publication details to be announced",
-    description: "Verified publication information will be added when available.",
-    image: "/publication-placeholder.svg",
-    imageAlt: "Placeholder publication cover; no verified cover image is available.",
-    abstract: "Publication partners and proceedings details will be confirmed in due course.",
-    authors: "[AUTHORS TO BE PROVIDED]",
-    year: "[PUBLICATION YEAR TO BE PROVIDED]",
-    externalUrl: ""
   }
 ];
 
