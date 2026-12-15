@@ -469,7 +469,7 @@ function AnnouncementsCard() {
         <p>{latest.body}</p>
       </div>}
       <div className="deadline-list" aria-label="Conference deadlines">
-        {DEADLINES.map(({ label, value }) => <p className="deadline-item" key={label}><strong>{label}:</strong><span>{value}</span></p>)}
+        {DEADLINES.map(({ label, value }) => <p className={`deadline-item${label === "Conference Dates" ? " deadline-item-conference" : ""}`} key={label}><strong>{label}:</strong><span>{value}</span></p>)}
       </div>
     </article>
   );

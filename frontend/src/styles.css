@@ -179,7 +179,10 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .deadline-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 17px; }
 .deadline-item { display: grid; gap: 5px; margin: 0; border: 1px solid #e5ecef; border-radius: 3px; padding: 11px; background: #f7fafb; }
 .deadline-item strong { color: var(--navy); font-size: 12.5px; }
-.deadline-item span { color: #97652e; font-size: 13.75px; font-weight: 700; }
+.deadline-item span { color: #d71920; font-size: 16px; font-weight: 800; line-height: 1.35; }
+.deadline-item-conference { border-color: #b8dfc7; background: linear-gradient(135deg, #f2fbf5, #fff 80%); }
+.deadline-item-conference strong, .deadline-item-conference span { color: #16803c; }
+.deadline-item-conference span { font-size: 16px; }
 .form-destination-list { display: grid; max-width: 780px; gap: 14px; }
 .form-destination { display: flex; align-items: center; gap: 17px; border: 1px solid #dfe8eb; border-left: 3px solid #247aa5; padding: 20px 22px; background: #fff; color: inherit; text-decoration: none; box-shadow: 0 8px 22px rgb(17 51 70 / 5%); transition: transform .18s ease, box-shadow .18s ease; }
 a.form-destination:hover { transform: translateY(-2px); box-shadow: 0 13px 28px rgb(17 51 70 / 10%); }
