@@ -253,16 +253,28 @@ a.form-destination:hover { transform: translateY(-2px); box-shadow: 0 13px 28px 
 .fee-table tbody th { color: var(--navy); font-weight: 650; }
 .fee-table tbody td { color: #526b7d; }
 .fee-table tbody tr:nth-child(even) { background: #f6f9fa; }
-.registration-fees { margin-top: 40px; }
+.registration-fees { position: relative; min-width: 0; overflow: hidden; border: 1px solid #c9dce9; border-top: 4px solid #e0a83b; border-radius: 12px; padding: 22px; background: radial-gradient(ellipse at 100% 0, rgb(41 144 166 / 10%), transparent 48%), linear-gradient(145deg, #fff 5%, #eff7fc 100%); box-shadow: 0 18px 40px rgb(15 62 99 / 15%); }
 .registration-fees-heading { margin-bottom: 16px; }
 .registration-fees-heading .eyebrow { margin-bottom: 7px; }
-.registration-fees-heading h2 { margin: 0; color: var(--navy); font-family: Manrope, "Segoe UI", sans-serif; font-size: clamp(23px, 2.5vw, 30px); letter-spacing: -.035em; }
+.registration-fees-heading h2 { margin: 0; color: #103f61; font-family: Manrope, "Segoe UI", sans-serif; font-size: clamp(21px, 2.2vw, 27px); letter-spacing: -.035em; line-height: 1.25; }
 .registration-fees-heading > p:last-child { margin: 7px 0 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
-.registration-fees .fee-table-wrap { border-radius: 6px; box-shadow: 0 12px 30px rgb(17 51 70 / 7%); }
-.registration-fees .fee-table caption { padding: 14px 18px; }
-.registration-fees .fee-table th, .registration-fees .fee-table td { padding: 14px 18px; }
+.registration-fees .fee-table-wrap { overflow-x: auto; border: 1px solid #dce8f0; border-radius: 9px; box-shadow: 0 9px 22px rgb(17 51 70 / 9%); }
+.registration-fees .fee-table { min-width: 400px; }
+.registration-fees .fee-table caption { padding: 12px 13px; color: #42627b; font-size: 12px; font-weight: 650; }
+.registration-fees .fee-table th, .registration-fees .fee-table td { padding: 12px 13px; font-size: 12px; }
+.registration-fees .fee-table thead th { background: linear-gradient(110deg, #103f68, #087b83); font-size: 11px; line-height: 1.4; }
+.registration-fees .fee-table thead th:first-child { border-radius: 7px 0 0; }
+.registration-fees .fee-table thead th:last-child { border-radius: 0 7px 0 0; }
+.registration-fees .fee-table tbody th { color: #174b6a; }
+.registration-fees .fee-table tbody td { color: #126a65; font-size: 13px; font-weight: 800; white-space: nowrap; }
+.registration-fees .fee-table tbody tr:nth-child(odd) { background: #f0f8fc; }
+.registration-fees .fee-table tbody tr:nth-child(even) { background: #fff; }
+.registration-fees .fee-table tbody tr:hover { background: #e2f5ef; }
+.fee-amount { display: inline-block; border: 1px solid #b8e3d8; border-radius: 999px; padding: 5px 9px; background: linear-gradient(135deg, #e5f7ef, #d7f0ec); color: #075d62; font-size: 12px; font-weight: 850; }
+.registration-fees-note { margin: 14px 0 0; color: #526b7d; font-size: 12px; line-height: 1.6; }
+.registration-fees-note a { color: #086c83; font-weight: 750; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .registration-section { background: linear-gradient(180deg, #f3f7f8, #fff 76%); }
-.registration-layout { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(270px, .75fr); align-items: start; gap: clamp(24px, 4vw, 48px); }
+.registration-layout { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(360px, .9fr); align-items: start; gap: clamp(24px, 4vw, 48px); }
 .registration-main { min-width: 0; }
 .registration-heading { max-width: 620px; margin-bottom: 23px; }
 .registration-heading .eyebrow { margin-bottom: 8px; }
@@ -409,6 +421,7 @@ a.form-destination:hover { transform: translateY(-2px); box-shadow: 0 13px 28px 
 }
 @media (max-width: 780px) {
   .container { width: min(var(--page), calc(100% - 36px)); }
+  .registration-layout { grid-template-columns: 1fr; }
   .hero-title { padding-top: 35px; }
   .hero-title h1 { font-size: clamp(36.25px, 5.7vw, 52.5px); }
   .homepage-updates-grid { grid-template-columns: 1fr; }
@@ -476,7 +489,6 @@ a.form-destination:hover { transform: translateY(-2px); box-shadow: 0 13px 28px 
   .hero-detail-actions .button, .registration-actions > * { width: 100%; }
   .fee-table th, .fee-table td { padding: 11px 10px; font-size: 12.5px; }
   .fee-table thead th { font-size: 11.25px; }
-  .registration-fees .fee-table { min-width: 580px; }
   .publication-policy-note { padding: 15px 16px; font-size: 13px; }
   .publication-partner-grid { grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); padding: 12px; }
   .publication-partner-card { padding: 9px; }

@@ -1,5 +1,5 @@
 export const ABSTRACT_SUBMISSION_URL = "https://forms.gle/m4scDPJEXdnW5axVA";
-export const REGISTRATION_URL = "";
+export const REGISTRATION_URL = "https://www.nitj.ac.in/events_registration/ic_chembioen2027/login";
 
 export const HOMEPAGE_CAMPUS_SLIDES = [
   {
@@ -40,8 +40,8 @@ export const HOMEPAGE_CAMPUS_SLIDES = [
 
 export const DEADLINES = [
   { label: "Conference Dates", value: "12–13 February 2027" },
-  { label: "Abstract Submission Deadline", value: "15 December 2026" },
-  { label: "Registration Deadline", value: "15 January 2027" },
+  { label: "Abstract Submission Deadline", value: "15 January 2027" },
+  { label: "Registration Deadline", value: "20 January 2027" },
   { label: "Notification of Acceptance", value: "To be announced" }
 ];
 
@@ -113,10 +113,6 @@ export const PREVIOUS_CONFERENCES = [
         imageUrl: "/previous-conferences/chembioen-2020-publication-partner.jpg",
         imageAlt: "Cover of the Journal of the Indian Chemical Society, a CHEMBIOEN 2020 publication partner.",
         caption: "Journal of the Indian Chemical Society"
-      },
-      {
-        caption: "Advances in Chemical, Bio and Environmental Engineering",
-        externalUrl: "https://link.springer.com/book/10.1007/978-3-030-96554-9"
       }
     ],
     highlights: [
@@ -204,7 +200,8 @@ export const PREVIOUS_CONFERENCES = [
       {
         imageUrl: "/previous-conferences/chembioen-2021-publication-partner-04.jpg",
         imageAlt: "Cover of the Environmental Science and Engineering book series, a CHEMBIOEN 2021 publication partner.",
-        caption: "Environmental Science and Engineering (Springer book series)"
+        caption: "Advances in Chemical, Bio and Environmental Engineering",
+        externalUrl: "https://link.springer.com/book/10.1007/978-3-030-96554-9"
       }
     ]
   },

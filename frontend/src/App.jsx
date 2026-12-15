@@ -14,7 +14,7 @@ import {
   THEMES
 } from "./content.js";
 
-const brochureUrl = "/Brochure_Chembioen_2027_with_contacts.pdf";
+const brochureUrl = "/Brochure_Chembioen_2027.pdf";
 const isValidFormUrl = (url) => /^https:\/\/(?:[a-z\d-]+\.)+[a-z\d-]+(?::\d+)?(?:\/[^\s]*)?$/i.test((url || "").trim());
 
 function Header() {
@@ -73,7 +73,10 @@ function Header() {
 
 function AnnouncementTicker() {
   const [paused, setPaused] = useState(false);
-  const tickerItems = [...ANNOUNCEMENTS, ...ANNOUNCEMENTS].map((item, index) => ({ ...item, key: `${item.id}-${index}` }));
+  const tickerItems = [{
+    key: "abstract-deadline-extension",
+    title: "Extension of abstract submission deadline to 15 January 2027"
+  }];
 
   return (
     <div className="ticker-wrap container">
@@ -375,10 +378,6 @@ function FormDestination({ number, label, description, url }) {
 }
 
 function SubmissionRegistrationPage() {
-  const conferenceDates = DEADLINES.find(({ label }) => label === "Conference Dates")?.value;
-  const abstractDeadline = DEADLINES.find(({ label }) => label === "Abstract Submission Deadline")?.value;
-  const registrationDeadline = DEADLINES.find(({ label }) => label === "Registration Deadline")?.value;
-
   return (
     <main className="content-page">
       <PageIntro eyebrow="Join the conversation" title="Abstract submission &amp; registration">Present your research or join us in Jalandhar. Choose the option that best describes how you’ll take part in CHEMBIOEN 2027.</PageIntro>
@@ -388,65 +387,43 @@ function SubmissionRegistrationPage() {
             <div className="registration-heading">
               <p className="eyebrow">Take your next step</p>
               <h2>How would you like to participate?</h2>
-              <p>Submit your abstract using the online form. Registration details will be added when available.</p>
+              <p>Submit your abstract or register to attend CHEMBIOEN 2027.</p>
             </div>
             <div className="form-destination-list">
               <FormDestination number="01" label="Submit an abstract" description="Share your research for consideration in the conference programme." url={ABSTRACT_SUBMISSION_URL} />
-              <FormDestination number="02" label="Register to attend" description="Join researchers, academics and industry professionals at CHEMBIOEN 2027." url={REGISTRATION_URL} />
+              <FormDestination number="02" label="Registration link" description="Join researchers, academics and industry professionals at CHEMBIOEN 2027." url={REGISTRATION_URL} />
             </div>
-            <p className="registration-note"><span aria-hidden="true">ⓘ</span> Abstract submission is open. The registration link will be added when available.</p>
+            <p className="registration-note"><span aria-hidden="true">ⓘ</span> Registration opens in a new tab on the NIT Jalandhar website.</p>
           </div>
-          <aside className="registration-at-a-glance" aria-labelledby="registration-glance-title">
-            <p className="eyebrow">Plan your participation</p>
-            <h2 id="registration-glance-title">Conference at a glance</h2>
-            <div className="registration-glance-item">
-              <span className="registration-glance-icon" aria-hidden="true">◷</span>
-              <div><span>Conference dates</span><strong>{conferenceDates}</strong></div>
+          <aside className="registration-fees" aria-labelledby="registration-fees-title">
+            <div className="registration-fees-heading">
+              <p className="eyebrow">Plan your participation</p>
+              <h2 id="registration-fees-title">Registration details &amp; fees</h2>
+              <p>Fees listed in the CHEMBIOEN 2027 conference brochure.</p>
             </div>
-            <div className="registration-glance-item">
-              <span className="registration-glance-icon" aria-hidden="true">⌖</span>
-              <div><span>Venue</span><strong>Dr. B. R. Ambedkar NIT Jalandhar</strong></div>
-            </div>
-            <div className="registration-glance-item">
-              <span className="registration-glance-icon" aria-hidden="true">▤</span>
-              <div><span>Abstract submission deadline</span><strong>{abstractDeadline}</strong></div>
-            </div>
-            <div className="registration-glance-item">
-              <span className="registration-glance-icon" aria-hidden="true">◷</span>
-              <div><span>Registration deadline</span><strong>{registrationDeadline}</strong></div>
-            </div>
-            <div className="registration-glance-divider" />
-            <p className="registration-glance-help">Need assistance with participation?</p>
-            <Link className="registration-contact-link" to="/contact">Contact the organizing team <span aria-hidden="true">→</span></Link>
-          </aside>
-        </div>
-        <div className="container registration-fees">
-          <div className="registration-fees-heading">
-            <p className="eyebrow">Plan your participation</p>
-            <h2>Registration fee structure</h2>
-            <p>Fees listed in the CHEMBIOEN 2027 conference brochure.</p>
-          </div>
-          <div className="fee-table-wrap">
-            <table className="fee-table">
-              <caption>Registration fees by participant category</caption>
-              <thead>
-                <tr>
-                  <th scope="col">Participant category</th>
-                  <th scope="col">Indian participants</th>
-                  <th scope="col">International participants</th>
-                </tr>
-              </thead>
-              <tbody>
-                {FEES.map(([category, domesticFee, internationalFee]) => (
-                  <tr key={category}>
-                    <th scope="row">{category}</th>
-                    <td>{domesticFee}</td>
-                    <td>{internationalFee}</td>
+            <div className="fee-table-wrap">
+              <table className="fee-table">
+                <caption>Registration fees by participant category</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Participant category</th>
+                    <th scope="col">Indian</th>
+                    <th scope="col">International</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                </thead>
+                <tbody>
+                  {FEES.map(([category, domesticFee, internationalFee]) => (
+                    <tr key={category}>
+                      <th scope="row">{category}</th>
+                      <td><span className="fee-amount">{domesticFee}</span></td>
+                      <td><span className="fee-amount">{internationalFee}</span></td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="registration-fees-note">For help with registration, <Link to="/contact">contact the organizing team</Link>.</p>
+          </aside>
         </div>
       </section>
     </main>
